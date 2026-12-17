@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: hire_sense_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hire_sense}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hire_sense_password}
+      POSTGRES_DB: ${POSTGRES_DB:-hire_sense}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hire_sense} -d ${POSTGRES_DB:-hire_sense}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hire_sense_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: hire_sense_redis
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hire_sense_network
+
+volumes:
+  postgres_data:
+
+networks:
+  hire_sense_network:
+    driver: bridge

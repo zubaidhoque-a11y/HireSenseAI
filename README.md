@@ -297,3 +297,4 @@ Never commit `.env` or any secrets to version control.
 - Do not use protected personal characteristics for candidate scoring.
 - Do not automatically reject candidates.
 - Keep final recruitment decisions under human control.
+# HireSenseAI
